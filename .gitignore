@@ -1,0 +1,17 @@
+/out/
+/build/
+/qa/
+/bin/
+*.zip
+*.exe
+*.pdb
+*.user
+*.suo
+*.log
+**/__pycache__/
+node_modules/
+.vs/
+.DS_Store
+demo-url.txt
+qr.png
+*.partial

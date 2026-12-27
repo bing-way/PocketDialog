@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.gif binary
+*.pdf binary
+*.ico binary
+*.png binary
+*.zip binary
+*.mp4 binary
+demo/*.txt -text
+core/third_party/** -text
+core/vendor/** -text

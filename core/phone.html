@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<title>PocketDialog · 随身文件窗</title>
+<link rel="stylesheet" href="/phone.css">
+<script defer src="/nacl.js"></script>
+<script defer src="/channel.js"></script>
+<script defer src="/stack.js"></script>
+<script defer src="/phone.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#304bde"/><path d="M10 15h20v10l-10 6-10-6z" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 8v14m-5-5 5 5 5-5" fill="none" stroke="#c3ff92" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M9 4h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 18l2-7h17l-2 8H4z"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M8 3h9l4 4v12H8zM3 7v15h14M16 3v5h5M12 12h5m-5 3h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="get" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 3v13m-6-6 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<main>
+<header><svg class="brand"><use href="#logo"/></svg><b>PocketDialog</b><span class="chip" id="live">连接中</span></header>
+<div class="session" id="session" hidden><span>与电脑核对</span><strong id="code"></strong><span class="clock" id="clock"></span></div>
+<section class="hero">
+<p class="direction" id="dir">随身文件窗</p>
+<h1 id="heading" aria-live="polite">正在连接电脑</h1>
+<p class="note" id="note">保持电脑上的窗口开启。</p>
+</section>
+<p class="error" id="err" role="alert" hidden></p>
+<section id="picker" hidden>
+<div class="split">
+<button class="choice primary" id="shoot"><svg><use href="#camera"/></svg>拍一张</button>
+<button class="choice" id="select"><svg><use href="#folder"/></svg>选文件</button>
+</div>
+<button class="row" id="build"><span class="tile"><svg><use href="#stack"/></svg></span><span><b>多张照片合成 PDF</b><small>可拍摄、排序、旋转，最多 12 页</small></span><svg class="arrow"><use href="#arrow"/></svg></button>
+<p class="limit">照片、视频、PDF 或 TXT · 单件最多 128 MiB</p>
+</section>
+<section id="editor" hidden>
+<div id="pages"></div>
+<div class="tools"><button id="moreCamera"><svg><use href="#camera"/></svg>拍一页</button><button id="moreFiles"><svg><use href="#folder"/></svg>相册多选</button></div>
+<button class="example" id="samples" hidden>用三张示例材料体验</button>
+<label class="filename"><input type="text" maxlength="45" id="fileTitle" autocomplete="off" placeholder="文件名" value="申请材料" aria-label="PDF 文件名"><b>.pdf</b></label>
+<label class="cap">表单大小限制<select id="maxSize" aria-label="PDF 文件大小限制">
+<option value="0">不限</option><option value="100000">小于 100 KB</option><option value="200000">小于 200 KB</option><option value="500000">小于 500 KB</option><option value="1000000">小于 1 MB</option><option value="2000000">小于 2 MB</option><option value="5000000">小于 5 MB</option></select></label>
+<button class="primary wide" id="generate">生成 PDF</button>
+<button class="text" id="exitEditor">返回</button>
+</section>
+<section class="file" id="file" hidden>
+<span class="tile" id="ext">PDF</span>
+<div><b id="basename"></b><small id="size"></small></div>
+</section>
+<section id="confirm" hidden><a id="review" class="review" hidden>保存一份 PDF 检查清晰度</a><button class="primary wide" id="offer">发给电脑确认</button><button class="text" id="remove">重新选择</button></section>
+<section id="progress" hidden><progress max="100" value="0" id="bar"></progress><small id="barLabel"></small></section>
+<section class="wait" id="wait" hidden><i></i><span id="waitLabel">等待电脑确认</span></section>
+<button class="primary wide" id="download" hidden><svg><use href="#get"/></svg>接收文件</button>
+<a class="primary wide" id="save" hidden><svg><use href="#get"/></svg>保存到本机</a>
+<div class="complete" id="complete" hidden><svg><use href="#check"/></svg><div><b>可以继续下一份</b><small>留在本页，回电脑按 Ctrl + Alt + J</small></div></div>
+<footer><span id="network">内容已加密 · 页面经 HTTP 加载</span><span>仅限可信网络</span></footer>
+</main>
+<input id="cameraFile" type="file" accept="image/*" capture="environment" hidden>
+<input id="openFile" type="file" accept="image/*,video/*,.pdf,.txt" hidden>
+<input id="scanFile" type="file" accept="image/*" capture="environment" hidden>
+<input id="album" type="file" accept="image/*" multiple hidden>
+</body></html>

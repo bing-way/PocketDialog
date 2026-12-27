@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>PocketDialog · 本机练习场</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#314bdc;--ink:#19284c;--muted:#5b6984;--paper:#f4f6fb}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif}
+main{max-width:870px;margin:auto;padding:clamp(22px,5vh,68px) 28px}
+header,.top,.tag,.file,.footer,ol li,.brand{display:flex;align-items:center}
+header,.footer,.top{justify-content:space-between;gap:12px}
+.brand{font-size:21px;gap:10px;letter-spacing:-.4px}
+.tag{background:#e1f7ed;font-size:12px;color:#09674c;padding:6px 13px;border-radius:24px;gap:6px;font-weight:600}
+.tag:before{content:'';background:#16a476;width:7px;height:7px;border-radius:8px}
+article{margin:25px 0 19px;border-radius:26px;overflow:hidden;background:white;box-shadow:0 12px 36px #273b6d0d;border:1px solid #e2e6f2}
+.top{background:var(--ink);color:white;padding:26px 32px}
+.eyebrow{color:#c6ffa0;font-weight:600;letter-spacing:1px;font-size:13px}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.8px;margin:7px 0 4px;line-height:1.3}
+p{margin:0;color:var(--muted)}
+.top p{color:#ced8f5;font-size:14px;margin-top:10px}
+.art{max-width:30%;flex-shrink:0}
+.task{padding:25px 32px 24px}
+h2{font-size:17px;margin:0 0 13px}
+.file{display:flex;position:relative;gap:15px;background:var(--paper);padding:12px;border:1px solid #dce3f6;border-radius:16px;cursor:pointer;overflow:hidden}
+.file strong{color:#fff;background:var(--blue);padding:11px 19px;border-radius:11px;flex-shrink:0}
+.file strong:before{content:'＋';margin-right:6px}
+.file:hover strong{background:#263bb9}.file:focus-within{outline:3px solid #a0b1ff}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+#name{overflow-wrap:anywhere;font-weight:600;color:#52617d}
+#status{margin:13px 0 0;font-size:14px;color:var(--muted);display:block}
+.success #status,.success #name{color:#116d51;font-weight:bold}
+.success .file{background:#e9f9f2;border-color:#a0e6cb}
+.success .file strong{background:#107457}.success strong:before{content:'✓'}
+.invalid #status{color:#a33f29}
+ol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;list-style:none;padding:0;font-size:13px;color:#52617b}
+ol li{gap:10px;align-items:flex-start}
+ol b{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border-radius:9px;background:#e1e8fe;color:#304bce}
+kbd{font:700 13px/1.4 "Segoe UI",sans-serif;white-space:nowrap;color:#203697}
+.footer{font-size:12px;color:#6e7d96;margin-top:22px;padding-top:14px;border-top:1px solid #dfe5f2}
+button{background:transparent;border:0;font:inherit;color:var(--blue);cursor:pointer}
+@media(max-width:640px){main{padding:24px 15px}.art{display:none}.top,.task{padding:23px 19px}.brand{font-size:16px}.tag{font-size:11px}.file{flex-direction:column;align-items:stretch;text-align:center}ol{grid-template-columns:1fr}.footer{display:block}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#304bde"/><path d="M10 15h20v10l-10 6-10-6z" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 8v14m-5-5 5 5 5-5" fill="none" stroke="#c3ff92" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>PocketDialog</b></div><div class="tag">离线演练 · 不会提交</div></header>
+<article>
+<div class="top">
+<div><div class="eyebrow">春日读书会　/　报名材料</div><h1>三张纸，一个 PDF。</h1><p>只收一份 PDF，大小必须小于 100 KB。</p></div>
+<svg class="art" width="185" height="118" viewBox="0 0 185 118" fill="none" aria-hidden="true">
+<circle cx="104" cy="58" r="55" fill="#294071"/>
+<g transform="rotate(-11,80,50)"><rect x="18" y="21" width="97" height="73" rx="6" fill="#4969e5"/><path d="M29 36h50M29 46h35" stroke="#bed2ff" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="rotate(9,110,59)"><rect x="78" y="10" width="78" height="94" rx="7" fill="#f8fbff"/><path d="M95 31h39M95 42h26" stroke="#5d77e3" stroke-width="5" stroke-linecap="round"/>
+<path d="M136 67c0 10-8 18-18 18-11 0-19-8-19-18" stroke="#384cc0" stroke-width="4"/><path d="M118 83c0-19 11-27 22-29-1 20-14 23-22 29ZM117 82c1-13-6-19-18-21 0 15 9 18 18 21Z" fill="#37b27f"/></g>
+<path d="M39 74h31M59 63l11 11-11 11" stroke="#c6ffa0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<section class="task" id="task">
+<h2>添加申请材料</h2>
+<label class="file"><strong id="pick">选择文件</strong><span id="name">尚未选择</span><input type="file" id="input" accept="application/pdf,.pdf" aria-label="选择申请材料 PDF"></label>
+<output id="status" aria-live="polite">文件窗口弹出后，按 Ctrl + Alt + J 试试。</output>
+</section></article>
+<ol>
+<li><b>1</b><span>先运行 PocketDialog.exe，保持本机体验或选择可信局域网。</span></li>
+<li><b>2</b><span>点“选择文件”，在弹出的窗口按 <kbd>Ctrl + Alt + J</kbd>，再开始接收。</span></li>
+<li><b>3</b><span>用手机或本机网页合成 PDF，选“小于 100 KB”。确认后点“打开”。</span></li>
+</ol>
+<div class="footer"><span>此页仅读取文件名、大小和开头 5 字节，无网络请求和提交操作。</span><button id="reset">重新练习</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let attempt=0;
+function reset(){attempt++;$('task').className='task';$('name').textContent='尚未选择';$('pick').textContent='选择文件';$('status').textContent='文件窗口弹出后，按 Ctrl + Alt + J 试试。';$('input').value=''}
+$('reset').onclick=reset;
+$('input').onchange=async()=>{
+  const file=$('input').files[0];if(!file)return;
+  const now=++attempt;
+  $('task').className='task';$('name').textContent=file.name;
+  try{
+    const sig=await file.slice(0,5).text();
+    if(now!==attempt)return;
+    if(!/\.pdf$/i.test(file.name)||sig!=='%PDF-')throw Error('请换成 PDF 文件。');
+    if(file.size>=100000)throw Error('文件太大。请在合成 PDF 之前选择“小于 100 KB”。');
+    $('task').className='task success';$('pick').textContent='已选择';
+    $('status').textContent='通过大小与格式初检　·　'+file.size.toLocaleString('zh-CN')+' 字节　·　没有对外提交';
+  }catch(e){if(now===attempt){$('task').className='task invalid';$('status').textContent=e.message}}
+};
+</script>
+</body></html>
